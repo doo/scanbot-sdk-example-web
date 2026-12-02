@@ -18,15 +18,15 @@ export function applyActionBarConfig(config?: UIConfig.MrzScannerScreenConfigura
     const bar = config.actionBar
 
     // Show the flash button.
-    bar.flashButton.visible = true
+    bar.torchButton.visible = true
 
     // Configure the inactive state of the flash button.
-    bar.flashButton.backgroundColor = "#7A000000";
-    bar.flashButton.foregroundColor = "#FFFFFF";
+    bar.torchButton.backgroundColor = "#7A000000";
+    bar.torchButton.foregroundColor = "#FFFFFF";
 
     // Configure the active state of the flash button.
-    bar.flashButton.activeBackgroundColor = "#FFCE5C";
-    bar.flashButton.activeForegroundColor = "#000000";
+    bar.torchButton.activeBackgroundColor = "#FFCE5C";
+    bar.torchButton.activeForegroundColor = "#000000";
 
     // Show the zoom button.
     bar.zoomButton.visible = true

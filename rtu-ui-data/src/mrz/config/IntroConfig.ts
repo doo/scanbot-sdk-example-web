@@ -33,9 +33,6 @@ export function applyIntroConfig(config?: UIConfig.MrzScannerScreenConfiguration
     // Or you can also use our default image.
     intro.image = new ScanbotSDK.UI.Config.MrzIntroDefaultImage();
 
-    // Configure the color of the handler on top.
-    intro.handlerColor = "#EFEFEF";
-
     // Configure the color of the divider.
     intro.dividerColor = "#EFEFEF";
 
