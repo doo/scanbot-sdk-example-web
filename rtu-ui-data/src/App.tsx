@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ScanbotSDK from "scanbot-web-sdk/ui";
 import toast, { Toaster } from 'react-hot-toast';
-import { Launcher } from "./mrz/Launcher.ts";
+import { Launcher } from "./snippets/Launcher.ts";
 
 function App() {
 
@@ -53,7 +53,7 @@ function App() {
                              return;
                          }
 
-                         const result = await Launcher.execute();
+                         const result = await Launcher.runMrz();
                          toast.success(result, { duration: 3000 });
                      }}>MRZ Scanner
                 </div>

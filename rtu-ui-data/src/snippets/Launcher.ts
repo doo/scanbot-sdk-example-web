@@ -2,7 +2,7 @@ import ScanbotSDK from "scanbot-web-sdk/ui";
 
 export class Launcher {
 
-    static async execute() {
+    static async runMrz() {
 
         // Create default configuration object.
         const config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
