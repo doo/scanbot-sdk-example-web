@@ -5,9 +5,9 @@
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
 import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./DataScannerScreenConfiguration";
 
-export function applyTopBarConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
+export function applyTopBarConfig(config?: DataScannerScreenConfiguration) {
 
     if (!config) {
         // If missing create a new configuration object, else apply configuration to the parameter.
