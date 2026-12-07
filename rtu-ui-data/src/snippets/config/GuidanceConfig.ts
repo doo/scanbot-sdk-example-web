@@ -7,7 +7,7 @@
 import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
 export function applyGuidanceConfig(config: DataScannerScreenConfiguration) {
-
+    // @Tag("User guidance")
     // Retrieve the instance of the top user guidance from the configuration object.
     const top = config.topUserGuidance;
     // Show the user guidance.
@@ -17,4 +17,5 @@ export function applyGuidanceConfig(config: DataScannerScreenConfiguration) {
     top.title.color = "#FFFFFF";
     // Configure the background.
     top.background.fillColor = "#7A000000";
+    // @EndTag("User guidance")
 }

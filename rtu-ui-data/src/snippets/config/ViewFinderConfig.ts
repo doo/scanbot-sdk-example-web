@@ -8,7 +8,7 @@ import ScanbotSDK from "scanbot-web-sdk/ui";
 import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
 export function applyViewFinderConfig(config: DataScannerScreenConfiguration) {
-
+    // @Tag("Finder overlay")
     // Configure the view finder.
     // Set the style for the view finder.
     // Choose between cornered or stroked style.
@@ -18,4 +18,8 @@ export function applyViewFinderConfig(config: DataScannerScreenConfiguration) {
     config.viewFinder.style = new ScanbotSDK.UI.Config.FinderCorneredStyle();
     // You can also set each style's stroke width, stroke color or corner radius, e.g.
     config.viewFinder.style = new ScanbotSDK.UI.Config.FinderCorneredStyle({ strokeWidth: 3.0 });
+
+    // Set the aspect ratio (width : height) of the view finder, e.g. a wide, flat finder for single-line text.
+    config.viewFinder.aspectRatio = new ScanbotSDK.Config.AspectRatio({ width: 5.0, height: 1.0 });
+    // @EndTag("Finder overlay")
 }

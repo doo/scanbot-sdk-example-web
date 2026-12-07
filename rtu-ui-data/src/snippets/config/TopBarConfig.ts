@@ -7,7 +7,7 @@
 import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
 export function applyTopBarConfig(config: DataScannerScreenConfiguration) {
-
+    // @Tag("Top bar")
     // Set the top bar mode.
     config.topBar.mode = "GRADIENT";
 
@@ -17,4 +17,5 @@ export function applyTopBarConfig(config: DataScannerScreenConfiguration) {
     // Configure the cancel button.
     config.topBar.cancelButton.text = "Cancel";
     config.topBar.cancelButton.foreground.color = "#FFFFFF";
+    // @EndTag("Top bar")
 }

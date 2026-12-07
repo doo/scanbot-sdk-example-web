@@ -7,7 +7,7 @@
 import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
 export function applyPaletteConfig(config: DataScannerScreenConfiguration) {
-
+    // @Tag("Palette")
     // Retrieve the instance of the palette from the configuration object.
     const palette = config.palette;
 
@@ -30,4 +30,5 @@ export function applyPaletteConfig(config: DataScannerScreenConfiguration) {
     palette.sbColorSurfaceLow = "#26000000";
     palette.sbColorSurfaceHigh = "#7A000000";
     palette.sbColorModalOverlay = "#A3000000";
+    // @EndTag("Palette")
 }

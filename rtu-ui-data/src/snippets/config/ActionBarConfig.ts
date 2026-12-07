@@ -7,7 +7,7 @@
 import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
 export function applyActionBarConfig(config: DataScannerScreenConfiguration) {
-
+    // @Tag("Action bar")
     // Retrieve the instance of the action bar from the configuration object.
     const bar = config.actionBar
 
@@ -35,4 +35,5 @@ export function applyActionBarConfig(config: DataScannerScreenConfiguration) {
     // Configure the flip camera button.
     bar.flipCameraButton.backgroundColor = "#7A000000";
     bar.flipCameraButton.foregroundColor = "#FFFFFF";
+    // @EndTag("Action bar")
 }
