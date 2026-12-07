@@ -5,14 +5,9 @@
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
 import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { UIConfig } from "scanbot-web-sdk/@types";
 
-export function applyIntroConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
+export function applyMrzIntroConfig(config: UIConfig.MrzScannerScreenConfiguration) {
 
     const intro = config.introScreen;
 

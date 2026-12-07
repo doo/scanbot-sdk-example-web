@@ -4,35 +4,17 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyGuidanceConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
+export function applyGuidanceConfig(config: DataScannerScreenConfiguration) {
 
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
-    // Top user guidance
     // Retrieve the instance of the top user guidance from the configuration object.
     const top = config.topUserGuidance;
     // Show the user guidance.
     top.visible = true;
     // Configure the title.
-    top.title.text = "Scan your Identity Document";
+    top.title.text = "Align the item within the frame";
     top.title.color = "#FFFFFF";
     // Configure the background.
     top.background.fillColor = "#7A000000";
-
-    // Finder overlay user guidance
-    // Retrieve the instance of the finder overlay user guidance from the configuration object.
-    const finder = config.finderViewUserGuidance;
-    // Show the user guidance.
-    finder.visible = true;
-    // Configure the title.
-    finder.title.text = "Scan the MRZ";
-    finder.title.color = "#FFFFFF";
-    // Configure the background.
-    finder.background.fillColor = "#7A000000";
 }

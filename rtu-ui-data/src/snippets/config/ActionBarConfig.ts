@@ -4,15 +4,9 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import type { DataScannerScreenConfiguration } from "./DataScannerScreenConfiguration";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyActionBarConfig(config?: DataScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
+export function applyActionBarConfig(config: DataScannerScreenConfiguration) {
 
     // Retrieve the instance of the action bar from the configuration object.
     const bar = config.actionBar

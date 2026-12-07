@@ -4,6 +4,12 @@ import { applyPaletteConfig } from "./config/PaletteConfig.ts";
 import { applyActionBarConfig } from "./config/ActionBarConfig.ts";
 import { applyTopBarConfig } from "./config/TopBarConfig.ts";
 import { applyBehaviorConfig } from "./config/BehaviorConfig.ts";
+import { applyGuidanceConfig } from "./config/GuidanceConfig.ts";
+import { applyLocalizationConfig } from "./config/LocalizationConfig.ts";
+import { applyViewFinderConfig } from "./config/ViewFinderConfig.ts";
+import { applyMrzExampleOverlayConfig } from "./config/mrz/ExampleOverlayConfig.ts";
+import { applyMrzFinderGuidanceConfig } from "./config/mrz/FinderGuidanceConfig.ts";
+import { applyMrzIntroConfig } from "./config/mrz/IntroConfig.ts";
 
 const CANCELLED = "No result. Your user most likely pressed the cancel button";
 
@@ -17,8 +23,20 @@ export class Launcher {
 
     static async runMrz() {
 
-        // Create default configuration object.
         const config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
+        applyPaletteConfig(config);
+        applyActionBarConfig(config);
+        applyTopBarConfig(config);
+        applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
+
+        // MRZ-specific configuration.
+        applyMrzExampleOverlayConfig(config);
+        applyMrzFinderGuidanceConfig(config);
+        applyMrzIntroConfig(config);
+
         const result = await ScanbotSDK.UI.createMrzScanner(config);
 
         if (!result) {
@@ -39,6 +57,9 @@ export class Launcher {
         applyActionBarConfig(config);
         applyTopBarConfig(config);
         applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
 
         const result = await ScanbotSDK.UI.createDocumentDataExtractor(config);
 
@@ -60,6 +81,9 @@ export class Launcher {
         applyActionBarConfig(config);
         applyTopBarConfig(config);
         applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
 
         const result = await ScanbotSDK.UI.createVinScanner(config);
 
@@ -77,6 +101,9 @@ export class Launcher {
         applyActionBarConfig(config);
         applyTopBarConfig(config);
         applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
 
         const result = await ScanbotSDK.UI.createCreditCardScanner(config);
 
@@ -98,6 +125,9 @@ export class Launcher {
         applyActionBarConfig(config);
         applyTopBarConfig(config);
         applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
 
         const result = await ScanbotSDK.UI.createCheckScanner(config);
 
@@ -119,6 +149,9 @@ export class Launcher {
         applyActionBarConfig(config);
         applyTopBarConfig(config);
         applyBehaviorConfig(config);
+        applyGuidanceConfig(config);
+        applyLocalizationConfig(config);
+        applyViewFinderConfig(config);
 
         const result = await ScanbotSDK.UI.createTextPatternScanner(config);
 

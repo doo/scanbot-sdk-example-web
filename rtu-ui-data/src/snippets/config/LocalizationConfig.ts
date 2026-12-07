@@ -4,15 +4,9 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyLocalizationConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
+export function applyLocalizationConfig(config: DataScannerScreenConfiguration) {
 
     config.localization.topUserGuidance = "This will be displayed at the top of the screen";
     config.localization.cameraPermissionCloseButton = "The 'close' button title of the camera permission dialog.";
