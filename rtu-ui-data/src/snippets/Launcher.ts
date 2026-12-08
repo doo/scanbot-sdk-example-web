@@ -30,9 +30,12 @@ export class Launcher {
 
     static async runDocumentDataExtractor() {
 
+        // @Tag("Launching the document data extractor")
+        // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.DocumentDataExtractorScreenConfiguration();
-
+        // Launch the scanner. The SDK must be initialized beforehand.
         const result = await ScanbotSDK.UI.createDocumentDataExtractor(config);
+        // @EndTag("Launching the document data extractor")
 
         if (!result) {
             return CANCELLED;
@@ -46,14 +49,12 @@ export class Launcher {
     }
 
     static async runVin() {
-        // @Tag("Launching the scanner")
+        // @Tag("Launching the VIN scanner")
         // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.VinScannerScreenConfiguration();
-
         // Launch the scanner. The SDK must be initialized beforehand.
-        // The result is null if the user cancels the scan.
         const result = await ScanbotSDK.UI.createVinScanner(config);
-        // @EndTag("Launching the scanner")
+        // @EndTag("Launching the VIN scanner")
 
         if (!result) {
             return CANCELLED;

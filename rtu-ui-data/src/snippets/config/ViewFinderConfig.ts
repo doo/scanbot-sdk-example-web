@@ -19,7 +19,7 @@ export function applyViewFinderConfig(config: DataScannerScreenConfiguration) {
     // You can also set each style's stroke width, stroke color or corner radius, e.g.
     config.viewFinder.style = new ScanbotSDK.UI.Config.FinderCorneredStyle({ strokeWidth: 3.0 });
 
-    // Set the aspect ratio (width : height) of the view finder, e.g. a wide, flat finder for single-line text.
-    config.viewFinder.aspectRatio = new ScanbotSDK.Config.AspectRatio({ width: 5.0, height: 1.0 });
+    // Set the aspect ratio (width : height) of the view finder to match the item you want to scan.
+    config.viewFinder.aspectRatio = new ScanbotSDK.Config.AspectRatio({ width: 16.0, height: 9.0 });
     // @EndTag("Finder overlay")
 }
