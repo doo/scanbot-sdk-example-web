@@ -13,9 +13,12 @@ export class Launcher {
 
     static async runMrz() {
 
+        // @Tag("Launching the MRZ scanner")
+        // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-
+        // Launch the scanner. The SDK must be initialized beforehand.
         const result = await ScanbotSDK.UI.createMrzScanner(config);
+        // @EndTag("Launching the MRZ scanner")
 
         if (!result) {
             return CANCELLED;

@@ -8,7 +8,7 @@ import ScanbotSDK from "scanbot-web-sdk/ui";
 import type { UIConfig } from "scanbot-web-sdk/@types";
 
 export function applyMrzIntroConfig(config: UIConfig.MrzScannerScreenConfiguration) {
-
+    // @Tag("Introduction screen")
     const intro = config.introScreen;
 
     // Show the introduction screen automatically when the screen appears.
@@ -43,4 +43,5 @@ export function applyMrzIntroConfig(config: UIConfig.MrzScannerScreenConfigurati
     // e.g the text or the background color.
     intro.doneButton.text = "Start Scanning"
     intro.doneButton.background.fillColor = "#C8193C";
+    // @EndTag("Introduction screen")
 }

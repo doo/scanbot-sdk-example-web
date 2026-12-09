@@ -7,7 +7,7 @@
 import type { UIConfig } from "scanbot-web-sdk/@types";
 
 export function applyMrzFinderGuidanceConfig(config: UIConfig.MrzScannerScreenConfiguration) {
-
+    // @Tag("Finder guidance")
     // Retrieve the instance of the finder overlay user guidance from the configuration object.
     const finder = config.finderViewUserGuidance;
     // Show the user guidance.
@@ -17,4 +17,5 @@ export function applyMrzFinderGuidanceConfig(config: UIConfig.MrzScannerScreenCo
     finder.title.color = "#FFFFFF";
     // Configure the background.
     finder.background.fillColor = "#7A000000";
+    // @EndTag("Finder guidance")
 }

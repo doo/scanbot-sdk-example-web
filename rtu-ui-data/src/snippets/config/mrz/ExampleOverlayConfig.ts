@@ -8,7 +8,7 @@ import ScanbotSDK from "scanbot-web-sdk/ui";
 import type { UIConfig } from "scanbot-web-sdk/@types";
 
 export function applyMrzExampleOverlayConfig(config: UIConfig.MrzScannerScreenConfiguration) {
-
+    // @Tag("Example overlay")
     // To hide the example layout preset.
     config.mrzExampleOverlay = new ScanbotSDK.UI.Config.NoLayoutPreset();
 
@@ -30,4 +30,5 @@ export function applyMrzExampleOverlayConfig(config: UIConfig.MrzScannerScreenCo
 
     // Set the configured finder layout preset on the main configuration object.
     config.mrzExampleOverlay = preset;
+    // @EndTag("Example overlay")
 }
