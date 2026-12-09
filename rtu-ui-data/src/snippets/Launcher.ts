@@ -89,9 +89,12 @@ export class Launcher {
 
     static async runCheck() {
 
+        // @Tag("Launching the check scanner")
+        // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.CheckScannerScreenConfiguration();
-
+        // Launch the scanner. The SDK must be initialized beforehand.
         const result = await ScanbotSDK.UI.createCheckScanner(config);
+        // @EndTag("Launching the check scanner")
 
         if (!result) {
             return CANCELLED;
