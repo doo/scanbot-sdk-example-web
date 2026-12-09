@@ -103,9 +103,12 @@ export class Launcher {
 
     static async runTextPattern() {
 
+        // @Tag("Launching the text pattern scanner")
+        // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.TextPatternScannerScreenConfiguration();
-
+        // Launch the scanner. The SDK must be initialized beforehand.
         const result = await ScanbotSDK.UI.createTextPatternScanner(config);
+        // @EndTag("Launching the text pattern scanner")
 
         if (!result) {
             return CANCELLED;
