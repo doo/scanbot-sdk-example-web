@@ -69,9 +69,12 @@ export class Launcher {
 
     static async runCreditCard() {
 
+        // @Tag("Launching the credit card scanner")
+        // Create the default configuration object.
         const config = new ScanbotSDK.UI.Config.CreditCardScannerScreenConfiguration();
-
+        // Launch the scanner. The SDK must be initialized beforehand.
         const result = await ScanbotSDK.UI.createCreditCardScanner(config);
+        // @EndTag("Launching the credit card scanner")
 
         if (!result) {
             return CANCELLED;
