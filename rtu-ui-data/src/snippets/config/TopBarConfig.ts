@@ -14,8 +14,12 @@ export function applyTopBarConfig(config: DataScannerScreenConfiguration) {
     // Set the background color which will be used as a gradient.
     config.topBar.backgroundColor = "#C8193C";
 
+    // Set custom text for the title
+    config.topBar.title.text = "Custom text";
+
     // Configure the cancel button.
     config.topBar.cancelButton.text = "Cancel";
     config.topBar.cancelButton.foreground.color = "#FFFFFF";
+
     // @EndTag("Top bar")
 }
