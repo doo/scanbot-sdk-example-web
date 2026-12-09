@@ -4,16 +4,10 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyBehaviorConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
+export function applyBehaviorConfig(config: DataScannerScreenConfiguration) {
+    // @Tag("Behavior")
     // Configure camera properties.
     // e.g
     config.cameraConfiguration.zoomSteps = [1.0, 2.0, 5.0];
@@ -23,11 +17,6 @@ export function applyBehaviorConfig(config?: UIConfig.MrzScannerScreenConfigurat
     // e.g. The top bar introduction button.
     config.topBarOpenIntroScreenButton.visible = true;
     config.topBarOpenIntroScreenButton.color = "#FFFFFF";
-    // Cancel button.
-    config.topBar.cancelButton.visible = true;
-    config.topBar.cancelButton.text = "Cancel";
-    config.topBar.cancelButton.foreground.color = "#FFFFFF";
-    config.topBar.cancelButton.background.fillColor = "#00000000";
 
     // Configure the success overlay.
     config.successOverlay.iconColor = "#FFFFFF";
@@ -40,4 +29,5 @@ export function applyBehaviorConfig(config?: UIConfig.MrzScannerScreenConfigurat
 
     // Configure the vibration.
     config.vibration.enabled = false;
+    // @EndTag("Behavior")
 }

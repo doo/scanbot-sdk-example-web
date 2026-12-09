@@ -4,29 +4,23 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyActionBarConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
+export function applyActionBarConfig(config: DataScannerScreenConfiguration) {
+    // @Tag("Action bar")
     // Retrieve the instance of the action bar from the configuration object.
     const bar = config.actionBar
 
     // Show the flash button.
-    bar.flashButton.visible = true
+    bar.torchButton.visible = true
 
     // Configure the inactive state of the flash button.
-    bar.flashButton.backgroundColor = "#7A000000";
-    bar.flashButton.foregroundColor = "#FFFFFF";
+    bar.torchButton.backgroundColor = "#7A000000";
+    bar.torchButton.foregroundColor = "#FFFFFF";
 
     // Configure the active state of the flash button.
-    bar.flashButton.activeBackgroundColor = "#FFCE5C";
-    bar.flashButton.activeForegroundColor = "#000000";
+    bar.torchButton.activeBackgroundColor = "#FFCE5C";
+    bar.torchButton.activeForegroundColor = "#000000";
 
     // Show the zoom button.
     bar.zoomButton.visible = true
@@ -41,4 +35,5 @@ export function applyActionBarConfig(config?: UIConfig.MrzScannerScreenConfigura
     // Configure the flip camera button.
     bar.flipCameraButton.backgroundColor = "#7A000000";
     bar.flipCameraButton.foregroundColor = "#FFFFFF";
+    // @EndTag("Action bar")
 }

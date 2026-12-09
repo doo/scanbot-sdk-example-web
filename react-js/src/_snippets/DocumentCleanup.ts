@@ -53,10 +53,6 @@ export class DocumentCleanup {
         // Run cleanup on the current brush strokes.
         const result = await cleanupView.apply();
 
-        if (result.status === "OK_BUT_REDUCED_QUALITY") {
-            // Inform the user, e.g. suggest undoing and cleaning a smaller area.
-        }
-
         // Undo / redo / reset the cleanup history.
         await cleanupView.undo();
         await cleanupView.redo();
