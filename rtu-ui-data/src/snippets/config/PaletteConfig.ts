@@ -4,16 +4,10 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyPaletteConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
+export function applyPaletteConfig(config: DataScannerScreenConfiguration) {
+    // @Tag("Palette")
     // Retrieve the instance of the palette from the configuration object.
     const palette = config.palette;
 
@@ -36,4 +30,5 @@ export function applyPaletteConfig(config?: UIConfig.MrzScannerScreenConfigurati
     palette.sbColorSurfaceLow = "#26000000";
     palette.sbColorSurfaceHigh = "#7A000000";
     palette.sbColorModalOverlay = "#A3000000";
+    // @EndTag("Palette")
 }

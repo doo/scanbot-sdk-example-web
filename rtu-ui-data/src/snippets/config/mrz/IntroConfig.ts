@@ -5,15 +5,10 @@
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
 import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { UIConfig } from "scanbot-web-sdk/@types";
 
-export function applyIntroConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
+export function applyMrzIntroConfig(config: UIConfig.MrzScannerScreenConfiguration) {
+    // @Tag("Introduction screen")
     const intro = config.introScreen;
 
     // Show the introduction screen automatically when the screen appears.
@@ -33,9 +28,6 @@ export function applyIntroConfig(config?: UIConfig.MrzScannerScreenConfiguration
     // Or you can also use our default image.
     intro.image = new ScanbotSDK.UI.Config.MrzIntroDefaultImage();
 
-    // Configure the color of the handler on top.
-    intro.handlerColor = "#EFEFEF";
-
     // Configure the color of the divider.
     intro.dividerColor = "#EFEFEF";
 
@@ -51,4 +43,5 @@ export function applyIntroConfig(config?: UIConfig.MrzScannerScreenConfiguration
     // e.g the text or the background color.
     intro.doneButton.text = "Start Scanning"
     intro.doneButton.background.fillColor = "#C8193C";
+    // @EndTag("Introduction screen")
 }

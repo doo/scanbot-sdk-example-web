@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import ScanbotSDK from "scanbot-web-sdk/ui";
 import toast, { Toaster } from 'react-hot-toast';
-import { Launcher } from "./mrz/Launcher.ts";
+import { Launcher } from "./snippets/Launcher.ts";
 
 function App() {
 
@@ -35,28 +35,41 @@ function App() {
         init();
     }, []);
 
+    async function run(launch: () => Promise<string>) {
+        const info = await sdk?.getLicenseInfo();
+        if (info === undefined) {
+            toast.error("License info missing. Are you sure you've initialized the SDK?");
+            return;
+        }
+        if (!info.isValid) {
+            toast.error("License invalid. Status: " + info.status);
+            return;
+        }
+
+        const result = await launch();
+        toast.success(result, { duration: 3000 });
+    }
+
+    const scanners = [
+        { title: "MRZ Scanner", launch: Launcher.runMrz },
+        { title: "Document Data Extractor", launch: Launcher.runDocumentDataExtractor },
+        { title: "VIN Scanner", launch: Launcher.runVin },
+        { title: "Credit Card Scanner", launch: Launcher.runCreditCard },
+        { title: "Check Scanner", launch: Launcher.runCheck },
+        { title: "Text Pattern Scanner", launch: Launcher.runTextPattern },
+    ];
+
     return (
         <div
             style={{ display: "flex", flexDirection: "column", alignItems: "center", height: "100vh", width: "100vw" }}>
             <h2>RTU-UI Data Parsers</h2>
             <div style={{ width: "100%" }}>
-                <div style={{ margin: 10, padding: 10, borderBottom: "1px solid gray", cursor: "pointer" }}
-                     onClick={async () => {
-
-                         const info = await sdk?.getLicenseInfo();
-                         if (info === undefined) {
-                             toast.error("License info missing. Are you sure you've initialized the SDK?");
-                             return;
-                         }
-                         if (!info.isValid) {
-                             toast.error("License invalid. Status: " + info.status);
-                             return;
-                         }
-
-                         const result = await Launcher.execute();
-                         toast.success(result, { duration: 3000 });
-                     }}>MRZ Scanner
-                </div>
+                {scanners.map(scanner => (
+                    <div key={scanner.title}
+                         style={{ margin: 10, padding: 10, borderBottom: "1px solid gray", cursor: "pointer" }}
+                         onClick={() => run(scanner.launch)}>{scanner.title}
+                    </div>
+                ))}
             </div>
             <Toaster />
         </div>

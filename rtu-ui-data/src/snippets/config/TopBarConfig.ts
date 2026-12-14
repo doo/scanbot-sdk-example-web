@@ -4,23 +4,22 @@
  *
  * For maintainers: whenever changing this code, ensure that links using it are still pointing to valid lines!
  */
-import ScanbotSDK from "scanbot-web-sdk/ui";
-import { UIConfig } from "scanbot-web-sdk/@types";
+import type { DataScannerScreenConfiguration } from "./_common/DataScannerScreenConfiguration.ts";
 
-export function applyTopBarConfig(config?: UIConfig.MrzScannerScreenConfiguration) {
-
-    if (!config) {
-        // If missing create a new configuration object, else apply configuration to the parameter.
-        config = new ScanbotSDK.UI.Config.MrzScannerScreenConfiguration();
-    }
-
+export function applyTopBarConfig(config: DataScannerScreenConfiguration) {
+    // @Tag("Top bar")
     // Set the top bar mode.
     config.topBar.mode = "GRADIENT";
 
     // Set the background color which will be used as a gradient.
     config.topBar.backgroundColor = "#C8193C";
 
+    // Set custom text for the title
+    config.topBar.title.text = "Custom text";
+
     // Configure the cancel button.
     config.topBar.cancelButton.text = "Cancel";
     config.topBar.cancelButton.foreground.color = "#FFFFFF";
+
+    // @EndTag("Top bar")
 }
